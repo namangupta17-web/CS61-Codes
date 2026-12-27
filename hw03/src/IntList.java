@@ -40,8 +40,12 @@ public class IntList {
      * You are not allowed to use "new" in this method.
      */
     public static IntList incrRecursiveDestructive(IntList L, int x) {
-        // TODO: Fill in this code
-        return null;
+        if(L==null){
+            return null;
+        }
+        L.first=L.first+1;
+         return incrRecursiveDestructive(L.rest, x);
+
     }
 
     /*
@@ -53,9 +57,12 @@ public class IntList {
     /**
      * Returns the sum of all elements in the IntList.
      */
-    public int sum() {
+    public static int sum(IntList L1) {
+        if(L1.rest==null){
+            return L1.first;
+        }
         // Optional: Fill in this code
-        return 0;
+        return L1.first+sum(L1.rest);
     }
 
     /**
@@ -63,6 +70,7 @@ public class IntList {
      */
     public void addLast(int x) {
         // Optional: Fill in this code
+
     }
 
     /**
@@ -73,5 +81,11 @@ public class IntList {
      */
     public void addFirst(int x) {
         // Optional: Fill in this code
+    }
+    public static void main(String[] args) {
+        IntList L1 = new IntList(1, new IntList(2, new IntList(3, null)));
+        IntList.incrRecursiveDestructive(L1, 1);
+       int x= IntList.sum(L1);
+       System.out.println(L1);
     }
 }
