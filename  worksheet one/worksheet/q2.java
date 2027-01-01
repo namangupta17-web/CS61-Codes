@@ -5,7 +5,7 @@ import java.util.List;
 
 public class q2 {
     void main(){
-        List<String> lst=new ArrayList<>;
+        List<String> lst=new ArrayList<>();
         lst.add("zero");
         lst.add("one");
         lst.set(0,"zed"); //changing the value at index 0 to zed from zero
